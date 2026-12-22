@@ -39,6 +39,7 @@
              cloud-sdk tags from gcr.io, so a stale pin here breaks the build. The value is
              filtered into src/test/resources-filtered/testcontainers-images.properties. -->
         <firestore-emulator.image>gcr.io/google.com/cloudsdktool/cloud-sdk:584.0.0-emulators</firestore-emulator.image>
+        <janino.version>3.1.12</janino.version>
     </properties>
 
     <distributionManagement>
@@ -174,6 +175,7 @@
         <dependency>
             <groupId>org.codehaus.janino</groupId>
             <artifactId>janino</artifactId>
+            <version>${janino.version}</version>
             <scope>runtime</scope>
         </dependency>
 
