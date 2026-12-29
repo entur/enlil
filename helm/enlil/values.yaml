@@ -18,7 +18,6 @@ resources:
   memLimit: "2400Mi"
   cpuRequest: "1"
   memRequest: "2000Mi"
-  xss: 1024m
   xmx: 2048m
 
 configMapMount:
