@@ -9,4 +9,5 @@ COPY --from=builder /home/nonroot/extracted/dependencies/ ./
 COPY --from=builder /home/nonroot/extracted/spring-boot-loader/ ./
 COPY --from=builder /home/nonroot/extracted/snapshot-dependencies/ ./
 COPY --from=builder /home/nonroot/extracted/application/ ./
-ENTRYPOINT [ "/usr/bin/java", "-jar", "application.jar" ]
+# Flags that the code needs. Memory and GC flags are in JDK_JAVA_OPTIONS in the chart.
+ENTRYPOINT [ "/usr/bin/java", "--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow", "-jar", "application.jar" ]
